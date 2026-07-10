@@ -1,0 +1,11 @@
+votre-domaine.example.com {
+    reverse_proxy backend:8000
+
+    encode gzip
+
+    header {
+        Strict-Transport-Security "max-age=63072000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+    }
+}

@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: monitoring
+      POSTGRES_USER: monitoring_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    # Pas de port exposé à l'extérieur : seul le backend y accède, sur le réseau interne Docker
+    expose:
+      - "5432"
+
+  backend:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://monitoring_user:${POSTGRES_PASSWORD}@db:5432/monitoring
+    depends_on:
+      - db
+    expose:
+      - "8000"
+
+  # Reverse proxy avec TLS automatique (Let's Encrypt). Remplacez le domaine.
+  # Caddy termine le TLS et ne transmet que du trafic chiffré vers l'extérieur.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
+  caddy_data:

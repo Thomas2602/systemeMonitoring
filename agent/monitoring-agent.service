@@ -1,0 +1,25 @@
+[Unit]
+Description=Agent de monitoring alimentation electrique
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Compte dédié non-root, sans shell de connexion, principe du moindre privilège
+User=monitoring-agent
+Group=monitoring-agent
+EnvironmentFile=/etc/monitoring-agent/agent.env
+ExecStart=/usr/bin/python3 /opt/monitoring-agent/agent.py
+Restart=always
+RestartSec=10
+
+# Durcissement systemd (réduit fortement ce que le processus peut faire même compromis)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/
+ReadWritePaths=/tmp
+
+[Install]
+WantedBy=multi-user.target

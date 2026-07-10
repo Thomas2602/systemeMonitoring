@@ -1,0 +1,3 @@
+requests==2.32.3
+# Optionnel, uniquement sur la machine "ondulée" si un onduleur/ATS est interrogeable via NUT :
+# PyNUT==1.0.0
