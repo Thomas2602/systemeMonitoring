@@ -1,0 +1,47 @@
+# === Secrets / configuration ===
+.env
+.env.*
+!config.example.env
+!*.example.env
+
+# === Python (agents + backend FastAPI) ===
+__pycache__/
+*.py[cod]
+*.pyc
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# === Données locales générées par les agents ===
+buffer_*.jsonl
+generator_watch_*.json
+
+# === Base de données locale (si SQLite en dev) ===
+*.db
+*.sqlite3
+
+# === Node.js / Next.js (frontend) ===
+node_modules/
+.next/
+out/
+build/
+dist/
+.turbo/
+next-env.d.ts
+
+# === Logs ===
+*.log
+logs/
+
+# === Éditeurs / IDE ===
+.vscode/
+.idea/
+*.swp
+
+# === OS ===
+.DS_Store
+Thumbs.db
